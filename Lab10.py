@@ -487,10 +487,10 @@ elif operation == "Create Server Node":
             in_server_type = st.selectbox("Server Architecture *", VALID_SERVER_TYPES)
             in_cooling_type = st.selectbox("Cooling Technology *", VALID_COOLING_TYPES)
         with col2:
-            in_cpu = st.text_input("CPU Utilization % (Integer 0–100) *", value="75")
-            in_power = st.text_input("Power Consumption in kW (Integer) *", value="35")
-            in_pue = st.text_input("Power Usage Effectiveness / PUE (Float) *", value="1.18")
-            in_carbon = st.text_input("Carbon Emission in kg (Integer) *", value="15")
+            in_cpu = st.number_input("CPU Utilization % (Integer 0–100) *", min_value=0, max_value=100, value=75, step=1)
+            in_power = st.number_input("Power Consumption in kW (Integer) *", min_value=1, max_value=10000, value=35, step=1)
+            in_pue = st.number_input("Power Usage Effectiveness / PUE (Float) *", min_value=1.0, max_value=3.0, value=1.18, step=0.01, format="%.2f")
+            in_carbon = st.number_input("Carbon Emission in kg (Integer) *", min_value=1, max_value=50000, value=15, step=1)
 
         submitted = st.form_submit_button("Insert Server Node Record", type="primary")
 
@@ -538,10 +538,10 @@ elif operation == "Update Server Node":
                 upd_cooling = st.selectbox("Cooling Technology", VALID_COOLING_TYPES, index=cool_idx)
 
             with col2:
-                upd_cpu = st.text_input("CPU Utilization % (Integer 0–100)", value=str(int(current_row["cpu_utilization"])))
-                upd_power = st.text_input("Power Consumption in kW (Integer)", value=str(int(current_row["power_kw"])))
-                upd_pue = st.text_input("PUE (Float 1.00–3.00)", value=f"{float(current_row['pue']):.2f}")
-                upd_carbon = st.text_input("Carbon Emission in kg (Integer)", value=str(int(current_row["carbon_kg"])))
+                upd_cpu = st.number_input("CPU Utilization % (Integer 0–100)", min_value=0, max_value=100, value=int(current_row["cpu_utilization"]), step=1)
+                upd_power = st.number_input("Power Consumption in kW (Integer)", min_value=1, max_value=10000, value=int(current_row["power_kw"]), step=1)
+                upd_pue = st.number_input("PUE (Float 1.00–3.00)", min_value=1.0, max_value=3.0, value=float(current_row["pue"]), step=0.01, format="%.2f")
+                upd_carbon = st.number_input("Carbon Emission in kg (Integer)", min_value=1, max_value=50000, value=int(current_row["carbon_kg"]), step=1)
 
             upd_submit = st.form_submit_button("Save Updated Telemetry", type="primary")
 
